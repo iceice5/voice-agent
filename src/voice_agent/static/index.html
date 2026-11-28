@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060b" />
+  <title>语音助手</title>
+  <meta name="description" content="基于 OpenAI Realtime API 的纯语音实时对话助手" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335e0c1'/%3E%3Cstop offset='1' stop-color='%23a99bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-phase="idle">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="stage">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 10v4M8 7.5v9M12 4.5v15M16 7.5v9M20 10v4" />
+          </svg>
+        </span>
+        <span class="brand-name">语音助手</span>
+      </div>
+      <div class="connection" id="connection" data-state="">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connectionText">未连接</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="orb-field">
+        <canvas id="visualizer" aria-hidden="true"></canvas>
+        <button id="toggle" class="orb" type="button" aria-label="开始语音对话" aria-pressed="false">
+          <span class="orb-core">
+            <svg class="icon icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0" />
+              <path d="M12 17.5V21" />
+              <path d="M8.5 21h7" />
+            </svg>
+            <svg class="icon icon-stop" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2.8" fill="currentColor" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">点击开始对话</p>
+      <p class="hint" id="hint">允许使用麦克风，然后直接说话。建议佩戴耳机。</p>
+    </section>
+
+    <footer class="footer">
+      <span>OpenAI Realtime</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>不转写</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>不保存录音</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
